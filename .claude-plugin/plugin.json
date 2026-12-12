@@ -7,6 +7,7 @@
     "url": "https://bestlawyerlahore.com"
   },
   "homepage": "https://bestlawyerlahore.com",
+  "icon": ".claude-plugin/icon.png",
   "description": "Procedure-first toolkit for Pakistani law. Forums, jurisdiction, limitation, pleading formats, filing bundles and checklists across civil, criminal, family, constitutional, banking, corporate, tax, customs, service, labour, rent, revenue, consumer, cyber and accountability matters, with a separate structure-only toolkit for judges.",
   "license": "MIT",
   "keywords": [

@@ -24,7 +24,7 @@ A Claude plugin for Pakistani legal practice, organised by procedure. It helps l
 | `pk-special-forums` | Consumer courts, PECA/NCCIA cyber crime, FIA immigration and offloading, NAB, anti-corruption, ombudsmen |
 | `pk-filing-bundle` | INDEX, CMs, affidavit pattern, verification, certificate, counsel block, wakalatnama, vigilance checklist |
 | `pk-urdu-drafting` | Urdu affidavits of evidence, FIR applications, 22-A petitions, departmental applications |
-| `pk-limitation-calculator` | Limitation rules plus a standard-library Python calculator (`scripts/limitation.py`) |
+| `pk-limitation-calculator` | Limitation periods table and a step-by-step method for computing the last date for filing |
 | `pk-citation-verification` | How to verify Pakistani case-law and statutory citations before use |
 
 ### Judges (structure and checklists only — never outcomes)
@@ -51,12 +51,6 @@ claude --plugin-dir ./pakistan-law-plugin
 claude plugin validate ./pakistan-law-plugin
 ```
 
-The limitation calculator needs only Python 3:
-
-```bash
-python3 skills/pk-limitation-calculator/scripts/limitation.py --list
-```
-
 ## Example prompts
 
 1. "My client's post-arrest bail was dismissed by the Additional Sessions Judge on 2 March 2026. What is the next forum, and draft the skeleton of a bail petition under section 497 Cr.P.C. for the Lahore High Court."
@@ -66,8 +60,7 @@ python3 skills/pk-limitation-calculator/scripts/limitation.py --list
 
 ## What the plugin runs and sends
 
-- The skills are plain Markdown instructions and reference tables that Claude reads.
-- `skills/pk-limitation-calculator/scripts/limitation.py` is a small, readable Python 3 script that uses only the standard library. It runs on your own computer when Claude calls it to count limitation days, and it reads only the dates you give it.
+- The plugin is made only of plain Markdown instructions and reference tables that Claude reads. It contains no scripts or programs.
 - The plugin makes no network requests, connects to no outside service, collects no data, and stores nothing. It contains no hooks and no MCP servers.
 
 ## Use with care
@@ -77,7 +70,7 @@ Everything the plugin helps produce is AI-generated. A qualified lawyer must che
 ## Troubleshooting
 
 - If a skill does not trigger, name it in your request, for example "use pk-limitation-calculator".
-- If the limitation script does not run, check that Python 3 is installed with `python3 --version`.
+- For a limitation date, give the start date, the copy-application and copy-ready dates, and any court holidays, so the count is complete.
 - Run `claude plugin validate ./pakistan-law-plugin` to check the folder after any change.
 
 ## Support

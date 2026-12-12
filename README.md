@@ -57,8 +57,33 @@ The limitation calculator needs only Python 3:
 python3 skills/pk-limitation-calculator/scripts/limitation.py --list
 ```
 
-## Before publishing
+## Example prompts
 
-- Author: Muhammad Shafique Baloch, Advocate High Court, Baloch Law Firm, Lahore (bestlawyerlahore.com).
-- Re-check the items in `skills/pk-legal-core/references/verification-log.md`.
-- The plugin contains no client, case or personal data; keep it that way in any contribution.
+1. "My client's post-arrest bail was dismissed by the Additional Sessions Judge on 2 March 2026. What is the next forum, and draft the skeleton of a bail petition under section 497 Cr.P.C. for the Lahore High Court."
+2. "A criminal appeal to the High Court against conviction: the judgment was announced on 2 March 2026, copy applied 3 March and ready 20 March. Compute the last day to file."
+3. "I am a civil judge. Give me a framing-of-issues checklist for a suit for specific performance of an agreement to sell, without suggesting any outcome."
+4. "Which forum hears a recovery suit by a bank under the Financial Institutions (Recovery of Finances) Ordinance 2001, and what are the leave-to-defend and appeal periods?"
+
+## What the plugin runs and sends
+
+- The skills are plain Markdown instructions and reference tables that Claude reads.
+- `skills/pk-limitation-calculator/scripts/limitation.py` is a small, readable Python 3 script that uses only the standard library. It runs on your own computer when Claude calls it to count limitation days, and it reads only the dates you give it.
+- The plugin makes no network requests, connects to no outside service, collects no data, and stores nothing. It contains no hooks and no MCP servers.
+
+## Use with care
+
+Everything the plugin helps produce is AI-generated. A qualified lawyer must check every draft, period and citation before it is filed or relied on, and a judge must decide every matter on the record alone. Statutes and periods marked **[verify]** are listed in `skills/pk-legal-core/references/verification-log.md`.
+
+## Troubleshooting
+
+- If a skill does not trigger, name it in your request, for example "use pk-limitation-calculator".
+- If the limitation script does not run, check that Python 3 is installed with `python3 --version`.
+- Run `claude plugin validate ./pakistan-law-plugin` to check the folder after any change.
+
+## Support
+
+Report problems or suggest corrections through this repository's Issues tab on GitHub. Contributions must not include any client, case or personal data.
+
+## Author
+
+Muhammad Shafique Baloch, Advocate High Court, Baloch Law Firm, Lahore · [bestlawyerlahore.com](https://bestlawyerlahore.com)

@@ -1,0 +1,25 @@
+{
+  "name": "pakistan-law",
+  "displayName": "Pakistan Law: Procedure for Lawyers and Judges",
+  "version": "0.1.0",
+  "author": {
+    "name": "Muhammad Shafique Baloch, Advocate High Court, Baloch Law Firm, Lahore",
+    "url": "https://bestlawyerlahore.com"
+  },
+  "homepage": "https://bestlawyerlahore.com",
+  "description": "Procedure-first toolkit for Pakistani law. Forums, jurisdiction, limitation, pleading formats, filing bundles and checklists across civil, criminal, family, constitutional, banking, corporate, tax, customs, service, labour, rent, revenue, consumer, cyber and accountability matters, with a separate structure-only toolkit for judges.",
+  "license": "MIT",
+  "keywords": [
+    "pakistan",
+    "law",
+    "legal",
+    "litigation",
+    "procedure",
+    "lahore-high-court",
+    "cpc",
+    "crpc",
+    "limitation",
+    "judges",
+    "urdu"
+  ]
+}
